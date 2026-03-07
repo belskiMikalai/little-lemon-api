@@ -31,7 +31,7 @@ export class TableController {
 
   @Post('/')
   createTable(@Body() createTableDto: CreateTableDto): Promise<Table> {
-    return this.tableService.createTable(createTableDto);
+    return this.tableService.create(createTableDto);
   }
 
   @Patch('/:id')
@@ -39,11 +39,11 @@ export class TableController {
     @Body() updateTableDto: UpdateTableDto,
     @Param('id') id: string,
   ): Promise<Table> {
-    return this.tableService.updateTable({ ...updateTableDto, id: id });
+    return this.tableService.update({ ...updateTableDto, id: id });
   }
 
   @Delete('/:id')
   deleteTable(@Param('id') id: string): Promise<boolean> {
-    return this.tableService.deleteTable(id);
+    return this.tableService.delete(id);
   }
 }

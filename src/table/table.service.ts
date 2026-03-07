@@ -23,33 +23,33 @@ export class TableService {
     return table;
   }
 
-  async createTable(createTableDto: CreateTableDto): Promise<TableDocument> {
+  async create(createTableDto: CreateTableDto): Promise<Table> {
     const createdTable = new this.tableModel(createTableDto);
     return createdTable.save();
   }
 
-  async updateTable(
+  async update(
     updateTableDto: UpdateTableDto & { id: string },
   ): Promise<TableDocument> {
-    const tableToUpdate = await this.tableModel
+    const table = await this.tableModel
       .findOne({
         _id: updateTableDto.id,
       })
       .exec();
 
-    if (!tableToUpdate) {
+    if (!table) {
       throw new NotFoundException(
         `Table with _id ${updateTableDto.id} is not found`,
       );
     }
 
-    Object.assign(tableToUpdate, updateTableDto);
-    await tableToUpdate.save();
+    Object.assign(table, updateTableDto);
+    await table.save();
 
-    return tableToUpdate;
+    return table;
   }
 
-  async deleteTable(id: string): Promise<boolean> {
+  async delete(id: string): Promise<boolean> {
     const { deletedCount } = await this.tableModel
       .deleteOne({ _id: id })
       .exec();

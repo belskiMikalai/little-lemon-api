@@ -77,7 +77,7 @@ describe('TableService', () => {
     const createdTable = { ...tableDto };
     saveMock.mockResolvedValueOnce(createdTable);
 
-    const result = await tableService.createTable(tableDto);
+    const result = await tableService.create(tableDto);
 
     expect(tableMockModel).toHaveBeenCalledWith(tableDto);
     expect(saveMock).toHaveBeenCalled();
@@ -92,7 +92,7 @@ describe('TableService', () => {
     execMock.mockResolvedValueOnce({ ...table, save: saveMock });
     saveMock.mockResolvedValueOnce(updateTable);
 
-    const result = await tableService.updateTable({ ...updateTable, id: id });
+    const result = await tableService.update({ ...updateTable, id: id });
 
     expect(tableMockModel.findOne).toHaveBeenCalledWith({ id: id });
     expect(execMock).toHaveBeenCalled();
@@ -101,7 +101,7 @@ describe('TableService', () => {
 
     execMock.mockResolvedValueOnce(null);
     await expect(
-      tableService.updateTable({ ...updateTable, id: id }),
+      tableService.update({ ...updateTable, id: id }),
     ).rejects.toThrow(NotFoundException);
   });
 
@@ -110,15 +110,13 @@ describe('TableService', () => {
     const table = { name: 'test' } as Table;
     execMock.mockResolvedValue(table);
 
-    const result = await tableService.deleteTable(id);
+    const result = await tableService.delete(id);
 
     expect(tableMockModel.deleteOne).toHaveBeenCalledWith({ id: id });
     expect(execMock).toHaveBeenCalled();
     expect(result).toBe(true);
 
     execMock.mockResolvedValueOnce({ deletedCount: 0 });
-    await expect(tableService.deleteTable(id)).rejects.toThrow(
-      NotFoundException,
-    );
+    await expect(tableService.delete(id)).rejects.toThrow(NotFoundException);
   });
 });
