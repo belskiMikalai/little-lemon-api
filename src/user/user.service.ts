@@ -23,7 +23,7 @@ export class UserService {
     return user;
   }
 
-  async findByEmail(email: string): Promise<User | null> {
+  async findByEmail(email: string): Promise<UserDocument | null> {
     return this.userModel.findOne({ email }).exec();
   }
 
@@ -46,7 +46,7 @@ export class UserService {
   }
 
   async delete(id: string): Promise<boolean> {
-    const { deletedCount } = await this.userModel.deleteOne({ _id: id }).exec();
+    const { deletedCount } = await this.userModel.deleteOne({ id }).exec();
 
     if (deletedCount === 0) {
       throw new NotFoundException(`User with _id ${id} is not found`);

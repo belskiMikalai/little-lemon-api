@@ -4,6 +4,8 @@ import { Reservation } from './entities/reservation.entities';
 import { Model } from 'mongoose';
 import { CreateReservationDto } from './dto/create-reservation.dto';
 import { UpdateReservationDto } from './dto/update-reservation.dto';
+import { JwtPayload } from 'src/auth/auth.service';
+import { UserRole } from 'src/user/entities/user.entities';
 
 @Injectable()
 export class ReservationService {
@@ -49,7 +51,15 @@ export class ReservationService {
     return reservation;
   }
 
-  async delete(id: string): Promise<boolean> {
+  async delete(id: string, user: JwtPayload): Promise<boolean> {
+    const reservation = await this.findOne(id);
+
+    if (
+      user.role !== UserRole.admin &&
+      reservation.userId?.toString() !== user.sub
+    ) {
+      throw new NotFoundException('');
+    }
     const { deletedCount } = await this.reservationModel
       .deleteOne({ _id: id })
       .exec();

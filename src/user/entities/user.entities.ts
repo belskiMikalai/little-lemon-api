@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import mongoose, { HydratedDocument, type ObjectId } from 'mongoose';
+import { HydratedDocument } from 'mongoose';
 
 export enum UserRole {
   user,
@@ -9,9 +9,6 @@ export type UserDocument = HydratedDocument<User>;
 
 @Schema()
 export class User {
-  @Prop({ type: mongoose.Schema.Types.ObjectId })
-  _id: ObjectId;
-
   @Prop({ required: true })
   name: string;
 

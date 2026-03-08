@@ -7,19 +7,14 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 import { JwtPayload } from '../../auth/auth.service';
-import { User } from 'src/user/entities/user.entities';
-import { UserService } from 'src/user/user.service';
 
 export interface AuthRequest extends Request {
-  user: User;
+  user: JwtPayload;
 }
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(
-    private jwtService: JwtService,
-    private userService: UserService,
-  ) {}
+  constructor(private jwtService: JwtService) {}
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthRequest>();
     const token = this.extractTokenFormHeader(request);
@@ -32,7 +27,7 @@ export class AuthGuard implements CanActivate {
       const payload: JwtPayload = await this.jwtService.verifyAsync(token, {
         secret: 'my-secret',
       });
-      request.user = await this.userService.findOne(payload.sub);
+      request.user = payload;
     } catch {
       throw new UnauthorizedException();
     }

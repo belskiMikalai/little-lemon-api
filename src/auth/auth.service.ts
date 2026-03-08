@@ -1,15 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { compare, hash } from 'bcrypt';
 import { CreateUserDto } from 'src/user/dto/create-user.dto';
-import { User } from 'src/user/entities/user.entities';
 import { UserService } from 'src/user/user.service';
 import { LoginUserDto } from './dto/login-user.dto';
+import { UserRole } from 'src/user/entities/user.entities';
 
 export interface JwtPayload {
   sub: string;
   email: string;
+  role: UserRole;
 }
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -21,18 +23,20 @@ export class AuthService {
     const { email, password } = loginUserDto;
     const user = await this.userService.findByEmail(email);
 
-    if (!(await this.verifyPassword(user, password))) {
-      return {
-        message: 'Invalid password or email',
-      };
+    if (!(user && (await compare(password, user.password)))) {
+      throw new UnauthorizedException('Invalid password or email');
     }
-    const accessToken = await this.jwtService.signAsync({
-      sub: user?._id,
-      email: user?.email,
-    });
+    const jwtPayload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role,
+    };
+    const accessToken = await this.jwtService.signAsync(jwtPayload);
 
     return {
-      ...user,
+      name: user.name,
+      email: user.email,
+      role: user.role,
       accessToken,
     };
   }
@@ -45,9 +49,5 @@ export class AuthService {
 
   hashPassword(password: string) {
     return hash(password, 10);
-  }
-
-  async verifyPassword(user: User | null, password: string): Promise<boolean> {
-    return user !== null && (await compare(password, user.password));
   }
 }
