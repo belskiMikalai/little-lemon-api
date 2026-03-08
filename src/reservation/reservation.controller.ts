@@ -12,9 +12,9 @@ import {
 import { ReservationService } from './reservation.service';
 import { CreateReservationDto } from './dto/create-reservation.dto';
 import { Reservation } from './entities/reservation.entities';
-import { AuthGuard, type AuthRequest } from 'src/common/guards/auth.guard';
-import { UserRole } from 'src/user/entities/user.entities';
-import { Auth } from 'src/common/decorators/auth.decorator';
+import { AuthGuard, type AuthRequest } from '@common/guards/auth.guard';
+import { UserRole } from '@/user/entities/user.entities';
+import { Auth } from '@common/decorators/auth.decorator';
 
 @Controller('reservation')
 @UsePipes(new ValidationPipe({ whitelist: true, transform: true }))
@@ -32,7 +32,7 @@ export class ReservationController {
   }
 
   @Delete('/')
-  @Auth(UserRole.user)
+  @Auth(UserRole.User)
   cancelReservation(
     @Param('id') id: string,
     @Req() request: AuthRequest,

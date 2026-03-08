@@ -6,9 +6,9 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
-import { Roles } from '../decorators/roles.decorator';
-import { AuthRequest } from './auth.guard';
-import { UserRole } from 'src/user/entities/user.entities';
+import { Roles } from '@common/decorators/roles.decorator';
+import { AuthRequest } from '@common/guards/auth.guard';
+import { UserRole } from '@/user/entities/user.entities';
 
 @Injectable()
 export class RoleGuard implements CanActivate {
@@ -24,6 +24,6 @@ export class RoleGuard implements CanActivate {
     }
 
     const userRole = request.user.role;
-    return userRole === UserRole.admin || routeRoles.includes(userRole);
+    return userRole === UserRole.Admin || routeRoles.includes(userRole);
   }
 }

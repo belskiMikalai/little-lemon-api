@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
-import { JwtPayload } from '../../auth/auth.service';
+import { JwtPayload } from '@/auth/auth.service';
 
 export interface AuthRequest extends Request {
   user: JwtPayload;

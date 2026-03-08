@@ -4,8 +4,8 @@ import { Reservation } from './entities/reservation.entities';
 import { Model } from 'mongoose';
 import { CreateReservationDto } from './dto/create-reservation.dto';
 import { UpdateReservationDto } from './dto/update-reservation.dto';
-import { JwtPayload } from 'src/auth/auth.service';
-import { UserRole } from 'src/user/entities/user.entities';
+import { JwtPayload } from '@/auth/auth.service';
+import { UserRole } from '@/user/entities/user.entities';
 
 @Injectable()
 export class ReservationService {
@@ -55,7 +55,7 @@ export class ReservationService {
     const reservation = await this.findOne(id);
 
     if (
-      user.role !== UserRole.admin &&
+      user.role !== UserRole.Admin &&
       reservation.userId?.toString() !== user.sub
     ) {
       throw new NotFoundException('');
