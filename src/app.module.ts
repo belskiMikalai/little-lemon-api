@@ -7,12 +7,18 @@ import { ReservationModule } from './reservation/reservation.module';
 import { TableModule } from './table/table.module';
 import { AuthModule } from './auth/auth.module';
 import { CommonModule } from './common/common.module';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import configuration from './config/configuration';
 
 @Module({
   imports: [
-    MongooseModule.forRoot(
-      'mongodb://LLadmin:123@localhost:27017/little-lemon',
-    ),
+    ConfigModule.forRoot({ load: [configuration], isGlobal: true }),
+    MongooseModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        uri: configService.get<string>('databaseUri'),
+      }),
+    }),
     TableModule,
     UserModule,
     ReservationModule,
